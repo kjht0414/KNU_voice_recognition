@@ -1,0 +1,22 @@
+txt_spk_sess
+
+Train
+    spk: 1 - 20
+    sess: 0 - 19
+Development
+    spk: 21-30
+    sess: 20 - 29
+Evaluation
+    spk: 31-60
+    sess: 30-49
+
+
+==============================
+
+
+Training
+
+Evaluation
+
+
+(Cepstral) mean-variance
