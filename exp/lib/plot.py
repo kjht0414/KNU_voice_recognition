@@ -23,7 +23,7 @@ def plot_loss(
     plt.plot(
         np.arange(1, len(loss_list) + 1),
         loss_list,
-        label="Training Loss",
+        label="Loss",
         alpha=0.7
     )
 
