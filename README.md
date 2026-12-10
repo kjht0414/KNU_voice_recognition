@@ -28,3 +28,10 @@
 분할된 `train`, `dev` scp 파일을 이용해 모델을 학습하고 검증한다.
 검증 정확도가 가장 높은 모델 가중치는 `./models/best_model.pth` 에, 학습 과정의 loss 및 정확도 그래프는 `./plots/` 에 저장한다.
 
+---
+
+## `./exp/eval_model.py`
+
+`./models/best_model.pth` 에 저장된 모델 가중치를 불러와 분할된 `eval` scp 파일을 기준으로 모델을 평가한다.
+평가 결과인 loss 와 정확도를 출력한다.
+
