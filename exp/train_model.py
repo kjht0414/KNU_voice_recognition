@@ -45,7 +45,7 @@ def preprocess_fn(x: np.ndarray) -> np.ndarray:
     x_mean = np.mean(x, axis=1, keepdims=True)
     x_std = np.std(x, axis=1, keepdims=True)
 
-    return (x - x_mean) / x_std
+    return (x - x_mean) / (x_std + 1e-8)
 
 def main() -> None:
     # device = torch.device("cuda:0")
@@ -53,7 +53,7 @@ def main() -> None:
 
     # records
     batch_loss_list = [] # Train 과정에서 batch 마다 '평균' loss 기록
-    dev_loss_list = [] # Dev 과정에서 epoch 마다 loss 기록
+    dev_loss_list = [] # Dev 과정에서 epoch 마다 avg loss 기록
     dev_acc_list = [] # Dev 과정에서 epoch 마다 acc 기록
 
     best_acc = 0
@@ -128,12 +128,13 @@ def main() -> None:
 
             dev_res = eval_fn(model, loader_dev, device, pos=1, desc="[Dev]")
             total_loss, total_correct, total_samples = dev_res
+            avg_loss = total_loss / total_samples
             acc = total_correct / total_samples
 
             # 기록
             if record_loss is not None:
                 batch_loss_list.extend(record_loss)
-            dev_loss_list.append(total_loss)
+            dev_loss_list.append(avg_loss)
             dev_acc_list.append(acc)
 
             # best 모델 저장
@@ -145,7 +146,7 @@ def main() -> None:
             # tqdm update
             q_bar.set_postfix(
                 {
-                    'loss': f"{total_loss:.3f}",
+                    'avg loss': f"{avg_loss:.3f}",
                     'acc':f"{100. * total_correct / total_samples:.2f}% ({total_correct}/{total_samples})"
                 }
             )

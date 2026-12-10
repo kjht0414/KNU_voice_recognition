@@ -62,11 +62,12 @@ def main():
     # Evaluate
     eval_res = eval_fn(model, loader_eval, device, pos=0, desc="[Eval]")
     total_loss, total_correct, total_samples = eval_res
-    acc = total_correct / total_samples
+    avg_loss = total_loss / total_samples
+    avg_acc = total_correct / total_samples
 
     print(f"Evaluation Completed!")
-    print(f"Loss: {total_loss:.3f}")
-    print(f"Accuracy: {100. * acc:.2f}% ({total_correct}/{total_samples})")
+    print(f"Avg Loss: {avg_loss:.3f}")
+    print(f"Accuracy: {100. * avg_acc:.2f}% ({total_correct}/{total_samples})")
 
 
 if __name__ == "__main__":

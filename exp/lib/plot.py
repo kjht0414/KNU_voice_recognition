@@ -149,7 +149,7 @@ def plot_epoch_loss(
         loss_list=loss_list,
         save_path=save_path,
         x_label="Epoch",
-        title="Eval Epoch Loss",
+        title="Eval Epoch Avg Loss",
         is_show=is_show
     )
 
