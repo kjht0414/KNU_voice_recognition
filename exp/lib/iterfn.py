@@ -110,7 +110,7 @@ def eval_fn(
             
             batch_len = label_txt.size(0)
             # total 이기 때문에 reduction = 'mean' 이기 때문에 batch 길이로 복원
-            total_loss += loss * batch_len
+            total_loss += loss.item() * batch_len
             total_correct += (pred == label_txt).sum().item()
             total_samples += batch_len
 
